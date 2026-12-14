@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!--
+  IndoIPTV - Kodi PVR IPTV Simple Client settings template (Kodi 21 "Omega"; 20+ uses the same ids).
+
+  Preferred: configure through the Kodi UI (steps in README.md).
+  Optional file install: copy to
+    <kodi userdata>/addon_data/pvr.iptvsimple/instance-settings-1.xml
+  with Kodi CLOSED, then replace the placeholder below. Setting ids are taken from the
+  upstream pvr.iptvsimple instance-settings.xml.
+
+  Never commit your real playlist URL.
+-->
+<settings version="2">
+  <setting id="kodi_addon_instance_name">IndoIPTV</setting>
+
+  <!-- M3U playlist: m3uPathType 0 = local file, 1 = remote URL -->
+  <setting id="m3uPathType">1</setting>
+  <!-- Your IndoIPTV M3U URL, or the M3U URL that your Threadfin / Dispatcharr web UI shows
+       (copy it from the UI; do not guess the path) -->
+  <setting id="m3uUrl">PASTE_YOUR_M3U_URL_HERE</setting>
+  <setting id="m3uCache">true</setting>
+  <setting id="startNum">1</setting>
+
+  <!-- Playlist auto refresh: 0 = Disabled, 1 = Repeated refresh, 2 = Once per day -->
+  <setting id="m3uRefreshMode">2</setting>
+  <setting id="m3uRefreshHour">4</setting>
+
+  <!-- XMLTV EPG: epgPathType 0 = local file, 1 = remote URL (.xml.gz is supported) -->
+  <setting id="epgPathType">1</setting>
+  <setting id="epgUrl">https://raw.githubusercontent.com/nonton2020dirumah-gif/indoiptv/main/epg-id.xml.gz</setting>
+  <setting id="epgCache">true</setting>
+  <!-- Hours. Keep 0 first; if programme times are off, try 7 (WIB), 8 (WITA) or 9 (WIT). -->
+  <setting id="epgTimeShift">0</setting>
+  <setting id="epgTSOverride">false</setting>
+</settings>
