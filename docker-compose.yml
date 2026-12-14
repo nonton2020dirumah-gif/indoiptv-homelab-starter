@@ -1,0 +1,38 @@
+# IndoIPTV Homelab Starter
+# Run ONE playlist manager (pick a profile):
+#   docker compose --profile threadfin up -d      # Threadfin  -> http://<host-ip>:34400/web/
+#   docker compose --profile dispatcharr up -d    # Dispatcharr -> http://<host-ip>:9191
+# Image tags are pinned via .env (see .env.example).
+name: indoiptv-homelab
+
+services:
+  threadfin:
+    profiles: ["threadfin"]
+    image: fyb3roptik/threadfin:${THREADFIN_TAG:-1.2.37}
+    container_name: threadfin
+    restart: unless-stopped
+    ports:
+      - "${THREADFIN_PORT:-34400}:34400"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Asia/Jakarta}
+    volumes:
+      - ./data/threadfin/conf:/home/threadfin/conf
+      - ./data/threadfin/temp:/tmp/threadfin:rw
+
+  dispatcharr:
+    profiles: ["dispatcharr"]
+    image: ghcr.io/dispatcharr/dispatcharr:${DISPATCHARR_TAG:-0.34.1}
+    container_name: dispatcharr
+    restart: unless-stopped
+    ports:
+      - "${DISPATCHARR_PORT:-9191}:9191"
+    environment:
+      - DISPATCHARR_ENV=aio
+      - REDIS_HOST=localhost
+      - CELERY_BROKER_URL=redis://localhost:6379/0
+      - DISPATCHARR_LOG_LEVEL=info
+      - TZ=${TZ:-Asia/Jakarta}
+    volumes:
+      - ./data/dispatcharr:/data
